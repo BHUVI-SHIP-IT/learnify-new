@@ -159,13 +159,13 @@ export default function Dashboard() {
       <main className="flex-1 ml-24 lg:ml-80 p-8 lg:p-12 h-screen overflow-y-auto relative z-10 custom-scrollbar">
         {/* Hyper Header */}
         <header className="flex items-center justify-between mb-12 gap-8">
-          <div className="relative w-full max-2xl hidden md:block group">
-            <Search className="absolute left-5 top-4 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+          <div className="relative w-full max-w-2xl hidden md:block group">
+            <Search className="absolute left-5 top-4 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors z-10" />
             <Input 
               placeholder="QUERY THE MATRIX..." 
-              className="pl-14 h-14 bg-white/[0.03] border-none rounded-2xl font-ui font-bold text-xs tracking-widest focus:bg-white/[0.05] transition-all"
+              className="pl-14 pr-24 h-14 bg-white/[0.03] border-none rounded-2xl font-ui font-bold text-xs tracking-widest focus:bg-white/[0.05] transition-all relative"
             />
-            <div className="absolute right-5 top-4 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[9px] font-black text-muted-foreground tracking-widest uppercase">CTRL + K</div>
+            <div className="absolute right-5 top-4 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[9px] font-black text-muted-foreground tracking-widest uppercase z-10 pointer-events-none">CTRL + K</div>
           </div>
 
           <div className="flex items-center gap-6 ml-auto">
