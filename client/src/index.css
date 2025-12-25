@@ -9,56 +9,39 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   
-  /* Deep Navy / Charcoal Background */
-  --color-background: hsl(222 47% 11%); 
+  --color-background: hsl(222 47% 4%); 
   --color-foreground: hsl(210 40% 98%);
 
-  --color-card: hsl(222 47% 11% / 0.7); /* Glassy card */
+  --color-card: hsl(222 47% 6% / 0.8);
   --color-card-foreground: hsl(210 40% 98%);
 
-  --color-popover: hsl(222 47% 11%);
+  --color-popover: hsl(222 47% 4%);
   --color-popover-foreground: hsl(210 40% 98%);
 
-  /* Neon Green Primary */
-  --color-primary: hsl(84 100% 59%); /* #ccff29 roughly */
+  --color-primary: hsl(84 100% 59%); 
   --color-primary-foreground: hsl(222 47% 11%);
 
-  /* Soft Purple Secondary */
   --color-secondary: hsl(265 89% 66%);
   --color-secondary-foreground: hsl(210 40% 98%);
 
-  --color-muted: hsl(217 33% 17%);
+  --color-muted: hsl(217 33% 12%);
   --color-muted-foreground: hsl(215 20% 65%);
 
-  --color-accent: hsl(217 33% 17%);
+  --color-accent: hsl(217 33% 15%);
   --color-accent-foreground: hsl(210 40% 98%);
 
   --color-destructive: hsl(0 62.8% 30.6%);
   --color-destructive-foreground: hsl(210 40% 98%);
 
-  --color-border: hsl(217 33% 20%);
-  --color-input: hsl(217 33% 20%);
+  --color-border: hsl(217 33% 15%);
+  --color-input: hsl(217 33% 15%);
   --color-ring: hsl(84 100% 59%);
 
-  --color-chart-1: hsl(220 70% 50%);
-  --color-chart-2: hsl(160 60% 45%);
-  --color-chart-3: hsl(30 80% 55%);
-  --color-chart-4: hsl(280 65% 60%);
-  --color-chart-5: hsl(340 75% 55%);
+  --font-sans: 'Rajdhani', sans-serif;
+  --font-heading: 'Orbitron', sans-serif;
+  --font-ui: 'Inter', sans-serif;
   
-  --color-sidebar: hsl(222 47% 9%);
-  --color-sidebar-foreground: hsl(210 40% 98%);
-  --color-sidebar-primary: hsl(84 100% 59%);
-  --color-sidebar-primary-foreground: hsl(222 47% 11%);
-  --color-sidebar-accent: hsl(217 33% 15%);
-  --color-sidebar-accent-foreground: hsl(210 40% 98%);
-  --color-sidebar-border: hsl(217 33% 15%);
-  --color-sidebar-ring: hsl(84 100% 59%);
-
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'Space Grotesk', sans-serif;
-  
-  --radius: 1rem;
+  --radius: 1.25rem;
 }
 
 @layer base {
@@ -70,24 +53,24 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
+    @apply font-heading tracking-widest uppercase;
   }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-background/60 backdrop-blur-xl border border-white/10 shadow-xl;
+    @apply bg-black/40 backdrop-blur-2xl border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)];
   }
   
-  .glass-card {
-    @apply bg-white/5 backdrop-blur-lg border border-white/5 hover:border-white/10 transition-colors shadow-lg;
+  .neon-glow {
+    @apply shadow-[0_0_15px_rgba(132,204,22,0.3)] hover:shadow-[0_0_25px_rgba(132,204,22,0.5)] transition-all duration-300;
   }
   
-  .neon-text {
+  .text-neon {
     text-shadow: 0 0 10px theme('colors.primary'), 0 0 20px theme('colors.primary');
   }
-  
-  .neon-border {
-    box-shadow: 0 0 5px theme('colors.primary'), inset 0 0 5px theme('colors.primary');
+
+  .gaming-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
   }
 }
