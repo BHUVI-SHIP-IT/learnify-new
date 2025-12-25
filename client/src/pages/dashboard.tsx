@@ -189,24 +189,24 @@ export default function Dashboard() {
            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="col-span-12 md:col-span-8 cyber-glass p-10 rounded-[3rem] border-white/10 relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
               <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-10">
-                 <div className="space-y-6">
+                 <div className="space-y-6 flex-1 min-w-0">
                     <div className="flex items-center gap-3">
-                       <span className="px-3 py-1 rounded-full bg-primary/20 text-primary text-[9px] font-ui font-black tracking-widest">MISSION: ACTIVE</span>
-                       <Activity size={14} className="text-primary animate-pulse" />
+                       <span className="px-3 py-1 rounded-full bg-primary/20 text-primary text-[9px] font-ui font-black tracking-widest whitespace-nowrap">MISSION: ACTIVE</span>
+                       <Activity size={14} className="text-primary animate-pulse flex-shrink-0" />
                     </div>
-                    <h1 className="text-7xl font-heading font-black tracking-tighter italic leading-none">NEURAL <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">ARCHITECT</span></h1>
-                    <div className="flex gap-4">
-                       <Button className="h-14 px-10 rounded-2xl bg-white text-black font-ui font-black text-[10px] tracking-widest hover:scale-105 transition-all">CONTINUE LINK</Button>
-                       <Button variant="ghost" className="h-14 px-8 rounded-2xl border border-white/10 text-white font-ui font-black text-[10px] tracking-widest">SIM DETAILS</Button>
+                    <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-black tracking-tighter italic leading-[1.1] break-words">NEURAL <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">ARCHITECT</span></h1>
+                    <div className="flex flex-wrap gap-4">
+                       <Button className="h-12 md:h-14 px-6 md:px-10 rounded-2xl bg-white text-black font-ui font-black text-[10px] tracking-widest hover:scale-105 transition-all">CONTINUE LINK</Button>
+                       <Button variant="ghost" className="h-12 md:h-14 px-6 md:px-8 rounded-2xl border border-white/10 text-white font-ui font-black text-[10px] tracking-widest">SIM DETAILS</Button>
                     </div>
                  </div>
-                 <div className="flex items-center gap-8">
+                 <div className="flex items-center gap-8 flex-shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-white/5 w-full md:w-auto justify-center md:justify-end">
                     <div className="text-center">
-                       <p className="text-6xl font-heading font-black text-white italic">#04</p>
+                       <p className="text-4xl md:text-6xl font-heading font-black text-white italic">#04</p>
                        <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest mt-2 uppercase">RANK</p>
                     </div>
                     <div className="text-center">
-                       <p className="text-6xl font-heading font-black text-primary italic">87%</p>
+                       <p className="text-4xl md:text-6xl font-heading font-black text-primary italic">87%</p>
                        <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest mt-2 uppercase">SYNC</p>
                     </div>
                  </div>
