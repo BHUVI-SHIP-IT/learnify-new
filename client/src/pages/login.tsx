@@ -6,16 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { 
+  Trophy, 
+  Flame, 
   ArrowRight, 
   Mail, 
   Lock,
   Zap,
-  Terminal,
-  Database,
-  ShieldAlert
+  Star,
+  ShieldCheck,
+  Cpu,
+  MousePointer2,
+  Gamepad2
 } from "lucide-react";
 import bgImage from "@assets/generated_images/dark_nebula_space_background_with_subtle_particles.png";
-import holoImage from "@assets/generated_images/ultra-futuristic_holographic_interface_elements_in_3d.png";
+import coreImage from "@assets/generated_images/cinematic_3d_crystal_core_with_energy_waves.png";
 
 const GoogleIcon = () => (
   <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
@@ -47,168 +51,146 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row overflow-x-hidden overflow-y-auto font-sans text-foreground bg-background relative selection:bg-primary/40">
-      {/* Simulation Backdrop */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <div className="min-h-screen w-full flex overflow-hidden font-sans text-foreground bg-[#020408] relative">
+      {/* Background Simulation */}
+      <div className="absolute inset-0 z-0">
         <div 
-          className="absolute inset-0 opacity-20 bg-cover bg-center mix-blend-screen animate-pulse"
+          className="absolute inset-0 opacity-40 bg-cover bg-center mix-blend-color-dodge"
           style={{ backgroundImage: `url(${bgImage})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50" />
-        <div className="absolute inset-0 scanline opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#020408]/50 to-[#020408]" />
+        
+        {/* Animated HUD Grid */}
+        <div className="absolute inset-0 opacity-10" style={{ 
+          backgroundImage: 'linear-gradient(rgba(132, 204, 22, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(132, 204, 22, 0.2) 1px, transparent 1px)',
+          backgroundSize: '40px 40px'
+        }} />
       </div>
       
-      {/* Cinematic Content Section */}
+      {/* Left Section - Hero Visuals */}
       <motion.div 
-        initial={{ opacity: 0, x: -80 }}
+        initial={{ opacity: 0, x: -50 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full lg:w-[60%] flex flex-col justify-center p-8 md:p-16 lg:p-24 relative z-10"
+        transition={{ duration: 0.8 }}
+        className="hidden lg:flex w-3/5 flex-col justify-center p-24 relative z-10"
       >
-        <div className="relative mb-12 lg:mb-16 max-w-2xl mx-auto lg:mx-0">
+        <div className="relative mb-12">
            <motion.div
-             whileHover={{ scale: 1.02, rotate: -1 }}
-             className="relative z-10 rounded-[2rem] lg:rounded-[4rem] overflow-hidden border border-white/10 shadow-[0_0_100px_rgba(132,204,22,0.1)]"
+             animate={{ y: [0, -10, 0] }}
+             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+             className="relative z-10 rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(132,204,22,0.15)]"
            >
-             <img src={holoImage} className="w-full h-auto lg:h-full object-cover" alt="Holographic Interface" />
-             <div className="absolute inset-0 bg-gradient-to-tr from-background/90 via-transparent to-primary/5" />
+             <img src={coreImage} className="w-full h-full object-cover" alt="Power Core" />
+             <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-transparent to-transparent" />
            </motion.div>
            
-           {/* Floating HUD Elements - Hidden on small screens to reduce clutter */}
+           {/* Dynamic Badge */}
            <motion.div 
-             animate={{ y: [0, -20, 0], opacity: [0.6, 1, 0.6] }}
-             transition={{ duration: 5, repeat: Infinity }}
-             className="hidden md:flex absolute -top-8 -left-8 lg:-top-12 lg:-left-12 cyber-panel p-4 lg:p-6 rounded-2xl lg:rounded-3xl border-primary/30 z-20"
+             initial={{ scale: 0 }}
+             animate={{ scale: 1 }}
+             className="absolute -top-6 -right-6 glass p-6 rounded-3xl border-primary/40 shadow-primary/20 shadow-2xl z-20"
            >
-             <div className="flex items-center gap-4">
-                <div className="h-10 w-10 lg:h-12 lg:w-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary glow-border-primary">
-                   <Terminal size={20} />
-                </div>
-                <div>
-                   <p className="text-[8px] lg:text-[10px] font-ui font-black text-primary tracking-[0.3em]">INIT_CORE</p>
-                   <p className="text-xs lg:text-sm font-black uppercase">BOOTING...</p>
-                </div>
-             </div>
-           </motion.div>
-
-           <motion.div 
-             animate={{ y: [0, 20, 0] }}
-             transition={{ duration: 6, repeat: Infinity, delay: 1 }}
-             className="hidden md:flex absolute -bottom-8 -right-8 lg:-bottom-10 lg:-right-10 cyber-panel p-4 lg:p-6 rounded-2xl lg:rounded-3xl border-secondary/30 z-20"
-           >
-             <div className="flex items-center gap-4">
-                <div className="h-10 w-10 lg:h-12 lg:w-12 rounded-xl bg-secondary/20 flex items-center justify-center text-secondary">
-                   <Database size={20} />
-                </div>
-                <div>
-                   <p className="text-[8px] lg:text-[10px] font-ui font-black text-secondary tracking-[0.3em]">DATA_SYNC</p>
-                   <p className="text-xs lg:text-sm font-black text-white uppercase">READY</p>
-                </div>
+             <div className="flex items-center gap-3">
+               <Cpu className="text-primary animate-pulse" size={24} />
+               <div>
+                 <p className="text-[10px] font-ui font-black text-primary tracking-widest">NEURAL LINK</p>
+                 <p className="text-sm font-black">STABLE</p>
+               </div>
              </div>
            </motion.div>
         </div>
 
-        <div className="space-y-6 lg:space-y-8 text-center lg:text-left max-w-3xl mx-auto lg:mx-0">
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-xl mx-auto lg:mx-0">
-             <Zap size={14} className="text-primary animate-bounce" />
-             <span className="text-[8px] lg:text-[10px] font-ui font-black text-primary tracking-[0.2em] lg:tracking-[0.4em] uppercase">Enter the Knowledge Multiverse</span>
-          </div>
-
-          <h1 className="text-5xl md:text-7xl lg:text-[8rem] font-heading font-black leading-[0.9] tracking-tighter italic">
-            EVOLVE <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-gradient-x glow-text-primary">
-              BEYOND
+        <div className="space-y-6">
+          <h1 className="text-8xl font-heading font-black leading-[0.9] tracking-tighter italic">
+            ASCEND <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#dfff70] to-accent drop-shadow-[0_0_20px_rgba(132,204,22,0.5)]">
+              LIMITLESS
             </span>
           </h1>
-          <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground font-medium max-w-xl leading-relaxed mx-auto lg:mx-0">
-            The next evolution of learning is here. Master complex architectures through an immersive, gamified neural interface.
+          <p className="text-xl text-muted-foreground font-medium max-w-lg leading-relaxed">
+            Initialize your cognitive expansion. Join the elite network of developers mastering the machine.
           </p>
+          
+          <div className="flex gap-4 pt-4">
+             <div className="glass px-6 py-3 rounded-2xl flex items-center gap-3 border-white/5">
+                <Gamepad2 className="text-primary" size={20} />
+                <span className="text-xs font-ui font-black tracking-widest uppercase">Gamified Path</span>
+             </div>
+             <div className="glass px-6 py-3 rounded-2xl flex items-center gap-3 border-white/5">
+                <MousePointer2 className="text-secondary" size={20} />
+                <span className="text-xs font-ui font-black tracking-widest uppercase">Pro Interactions</span>
+             </div>
+          </div>
         </div>
       </motion.div>
 
-      {/* Modernized Auth Terminal */}
-      <div className="w-full lg:w-[40%] flex items-center justify-center p-6 md:p-8 lg:p-12 relative z-10">
+      {/* Right Section - Auth Card */}
+      <div className="w-full lg:w-2/5 flex items-center justify-center p-8 relative z-10">
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9, rotateY: 20 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-lg"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="w-full max-w-md"
         >
-          <div className="cyber-panel p-8 md:p-12 lg:p-16 rounded-[2rem] lg:rounded-[3.5rem] border-white/10 relative overflow-hidden">
-             {/* Background Glows */}
-             <div className="absolute -top-32 -right-32 w-80 h-80 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
-             <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-secondary/10 blur-[120px] rounded-full pointer-events-none" />
-
-             <div className="mb-10 lg:mb-12 text-center relative z-10">
-                <div className="h-14 w-14 lg:h-16 lg:w-16 rounded-2xl bg-primary mx-auto flex items-center justify-center text-black mb-6 glow-border-primary shadow-[0_0_20px_rgba(132,204,22,0.5)]">
-                   <ShieldAlert size={32} strokeWidth={2.5} />
-                </div>
-                <h2 className="text-3xl lg:text-4xl font-heading font-black tracking-tight mb-3 uppercase">
-                   {isLogin ? "Neural Auth" : "Create Core"}
+          <div className="cyber-glass p-12 rounded-[2.5rem] border-white/10 relative">
+             <div className="mb-10 text-center">
+                <h2 className="text-4xl font-heading font-black tracking-tight mb-2 uppercase">
+                   {isLogin ? "Session: Start" : "Protocol: Join"}
                 </h2>
-                <div className="flex justify-center gap-2 items-center">
-                   <div className="h-1 w-1 rounded-full bg-primary animate-ping" />
-                   <p className="text-[10px] font-ui font-black text-muted-foreground tracking-[0.2em] lg:tracking-[0.3em] uppercase">
-                      Encryption Active
-                   </p>
-                </div>
+                <p className="text-xs font-ui font-black text-muted-foreground tracking-widest uppercase">
+                   {isLogin ? "Credentials required" : "Identity generation active"}
+                </p>
              </div>
 
-             <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-6 relative z-10">
+             <form onSubmit={handleSubmit} className="space-y-6">
                 {!isLogin && (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="space-y-2">
-                    <Label className="text-[9px] lg:text-[10px] font-ui font-black tracking-[0.1em] lg:tracking-[0.2em] uppercase text-primary/70">Access Alias</Label>
-                    <Input placeholder="X-ARCHITECT" className="bg-white/[0.03] border-white/5 h-12 lg:h-14 rounded-xl lg:rounded-2xl focus:bg-white/10 focus:ring-primary/20 transition-all font-bold tracking-tight" />
+                    <Label className="text-[10px] font-ui font-black tracking-widest uppercase text-muted-foreground">Identity Name</Label>
+                    <Input placeholder="X-CALIBER" className="bg-white/5 border-white/10 h-12 rounded-xl focus:bg-white/10 transition-all" />
                   </motion.div>
                 )}
 
                 <div className="space-y-2">
-                  <Label className="text-[9px] lg:text-[10px] font-ui font-black tracking-[0.1em] lg:tracking-[0.2em] uppercase text-primary/70">Matrix Address</Label>
-                  <div className="relative group">
-                    <Mail className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                    <Input type="email" placeholder="synapse@matrix.io" className="pl-14 bg-white/[0.03] border-white/5 h-12 lg:h-14 rounded-xl lg:rounded-2xl focus:bg-white/10 focus:ring-primary/20 transition-all font-bold tracking-tight" required />
+                  <Label className="text-[10px] font-ui font-black tracking-widest uppercase text-muted-foreground">Neural Address</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
+                    <Input type="email" placeholder="synapse@learnify.io" className="pl-12 bg-white/5 border-white/10 h-12 rounded-xl focus:bg-white/10 transition-all" required />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Label className="text-[9px] lg:text-[10px] font-ui font-black tracking-[0.1em] lg:tracking-[0.2em] uppercase text-primary/70">Cryptic Key</Label>
-                    {isLogin && <a href="#" className="text-[9px] lg:text-[10px] font-ui font-black text-primary/50 tracking-widest uppercase hover:text-primary transition-colors">Recover?</a>}
+                    <Label className="text-[10px] font-ui font-black tracking-widest uppercase text-muted-foreground">Pass-Key</Label>
+                    {isLogin && <a href="#" className="text-[10px] font-ui font-black text-primary tracking-widest uppercase">Recover?</a>}
                   </div>
-                  <div className="relative group">
-                    <Lock className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                    <Input type="password" placeholder="••••••••" className="pl-14 bg-white/[0.03] border-white/5 h-12 lg:h-14 rounded-xl lg:rounded-2xl focus:bg-white/10 focus:ring-primary/20 transition-all font-bold tracking-tight" required />
+                  <div className="relative">
+                    <Lock className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
+                    <Input type="password" placeholder="••••••••" className="pl-12 bg-white/5 border-white/10 h-12 rounded-xl focus:bg-white/10 transition-all" required />
                   </div>
                 </div>
 
-                <Button type="submit" className="w-full h-14 lg:h-16 bg-primary text-black font-ui font-black text-xs lg:text-sm tracking-[0.2em] rounded-xl lg:rounded-[1.5rem] shadow-primary/30 shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all group mt-2">
-                  {isLoading ? "SYNCING..." : (
-                    <span className="flex items-center gap-3">
-                       {isLogin ? "INITIALIZE" : "CREATE CORE"}
-                       <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  )}
+                <Button type="submit" className="w-full h-14 bg-primary text-black font-ui font-black text-xs tracking-widest rounded-2xl shadow-primary/20 shadow-xl hover:scale-105 transition-all">
+                  {isLoading ? "SYNCING..." : isLogin ? "INITIALIZE" : "GENERATE"}
                 </Button>
              </form>
 
-             <div className="mt-8 lg:mt-10 space-y-6 lg:space-y-8 relative z-10">
+             <div className="mt-8 space-y-6">
                 <div className="relative">
-                  <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-white/5"></span></div>
-                  <div className="relative flex justify-center text-[8px] lg:text-[9px] font-ui font-black tracking-[0.3em] lg:tracking-[0.4em] uppercase"><span className="bg-background/80 backdrop-blur-md px-4 lg:px-6 text-muted-foreground">Oauth Gateway</span></div>
+                  <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-white/10"></span></div>
+                  <div className="relative flex justify-center text-[9px] font-ui font-black tracking-[0.3em] uppercase"><span className="bg-[#05070a] px-4 text-muted-foreground">Direct Link</span></div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <Button variant="outline" className="h-12 lg:h-14 border-white/5 bg-white/[0.03] hover:bg-white/10 rounded-xl lg:rounded-2xl font-ui font-black text-[9px] lg:text-[10px] tracking-widest uppercase transition-all">
+                  <Button variant="outline" className="h-12 border-white/10 bg-white/5 hover:bg-white/10 rounded-xl font-ui font-black text-[10px] tracking-widest uppercase">
                     <GoogleIcon /> Google
                   </Button>
-                  <Button variant="outline" className="h-12 lg:h-14 border-white/5 bg-white/[0.03] hover:bg-white/10 rounded-xl lg:rounded-2xl font-ui font-black text-[9px] lg:text-[10px] tracking-widest uppercase transition-all">
+                  <Button variant="outline" className="h-12 border-white/10 bg-white/5 hover:bg-white/10 rounded-xl font-ui font-black text-[10px] tracking-widest uppercase">
                     <GithubIcon /> GitHub
                   </Button>
                 </div>
 
-                <p className="text-center text-[9px] lg:text-[10px] font-ui font-black text-muted-foreground tracking-[0.2em] uppercase">
-                   {isLogin ? "Need a neural ID?" : "Already synced?"}{" "}
-                   <button onClick={() => setIsLogin(!isLogin)} className="text-primary hover:glow-text-primary ml-2 lg:ml-3 font-black underline underline-offset-4 decoration-primary/30">
+                <p className="text-center text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase">
+                   {isLogin ? "No Access ID?" : "Already Synced?"}{" "}
+                   <button onClick={() => setIsLogin(!isLogin)} className="text-primary hover:underline ml-2">
                       {isLogin ? "REGISTER" : "LOGIN"}
                    </button>
                 </p>
