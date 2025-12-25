@@ -51,12 +51,17 @@ export default function Login() {
   return (
     <div className="min-h-screen w-full flex overflow-hidden font-sans text-foreground bg-[#05070a] relative">
       {/* Dynamic Background Effects */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <div 
-          className="absolute inset-0 opacity-30 bg-cover bg-center mix-blend-screen"
-          style={{ backgroundImage: `url(${bgImage})` }}
+          className="absolute inset-[-10%] opacity-40 bg-cover bg-center mix-blend-screen animate-slow-pan"
+          style={{ backgroundImage: `url(${bgImage})`, backgroundSize: '120% 120%' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#05070a] via-transparent to-primary/5" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#05070a] via-transparent to-primary/10" />
+        
+        {/* Large Floating Orbs */}
+        <div className="absolute top-1/4 left-1/4 w-[50vw] h-[50vw] bg-primary/10 blur-[150px] rounded-full animate-pulse-slow" />
+        <div className="absolute bottom-1/4 right-1/4 w-[50vw] h-[50vw] bg-secondary/10 blur-[150px] rounded-full animate-pulse-slow" style={{ animationDelay: '-4s' }} />
+
         {/* Animated Particles Simulation */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           {[...Array(20)].map((_, i) => (

@@ -104,14 +104,15 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen w-full flex bg-background text-foreground font-sans overflow-hidden">
        {/* Ambient Lighting System */}
-       <div className="fixed inset-0 z-0 pointer-events-none">
-          <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-primary/10 blur-[150px] rounded-full opacity-30" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/10 blur-[150px] rounded-full opacity-30" />
+       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-primary/10 blur-[150px] rounded-full animate-pulse-slow opacity-40" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-secondary/10 blur-[150px] rounded-full animate-pulse-slow opacity-40" style={{ animationDelay: '-4s' }} />
           <div 
-            className="absolute inset-0 opacity-15 mix-blend-screen"
-            style={{ backgroundImage: `url(${bgImage})`, backgroundSize: 'cover' }}
+            className="absolute inset-[-10%] opacity-20 mix-blend-screen animate-slow-pan"
+            style={{ backgroundImage: `url(${bgImage})`, backgroundSize: '120% 120%' }}
           />
        </div>
+
 
       {/* Side Navigation - Cyber Panel */}
       <aside className="w-24 lg:w-80 h-screen border-r border-white/5 bg-black/60 backdrop-blur-3xl flex flex-col fixed left-0 top-0 z-50 transition-all duration-500 border-r-primary/10">
