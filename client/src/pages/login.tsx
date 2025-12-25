@@ -9,10 +9,7 @@ import {
   Zap,
   Mail, 
   Lock,
-  ArrowRight,
-  ShieldAlert,
-  Gamepad2,
-  Cpu
+  ArrowRight
 } from "lucide-react";
 import bgImage from "@assets/generated_images/dark_nebula_space_background_with_subtle_particles.png";
 import heroGroup from "@assets/generated_images/group_of_futuristic_hero_characters_in_techwear_armor.png";
@@ -40,7 +37,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex overflow-hidden font-sans text-foreground bg-black relative">
+    <div className="min-h-screen w-full flex flex-col lg:flex-row overflow-hidden font-sans text-foreground bg-black relative">
       {/* Animated Matrix Background */}
       <div className="absolute inset-0 z-0 opacity-40">
         <div 
@@ -51,38 +48,38 @@ export default function Login() {
       </div>
 
       {/* Hero Content */}
-      <div className="flex-1 hidden lg:flex flex-col justify-center p-20 relative z-10">
+      <div className="flex-1 flex flex-col justify-center p-8 lg:p-20 relative z-10 order-2 lg:order-1">
         <motion.div
           initial={{ opacity: 0, scale: 1.1 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5 }}
-          className="relative"
+          className="relative max-w-4xl mx-auto lg:mx-0"
         >
           {/* Brand Logo Over App */}
-          <div className="absolute -top-32 left-0 flex items-center gap-4">
+          <div className="hidden lg:flex absolute -top-32 left-0 items-center gap-4">
              <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-black shadow-[0_0_30px_theme(colors.primary)]">
                 <Zap size={32} fill="currentColor" />
              </div>
              <h1 className="text-5xl font-heading font-black tracking-tighter italic text-white">LEARNIFY</h1>
           </div>
 
-          <div className="relative group">
+          <div className="relative group mb-8 lg:mb-0">
             <motion.img 
               animate={{ y: [0, -15, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               src={heroGroup} 
-              className="w-full h-auto rounded-[3rem] shadow-[0_0_50px_rgba(132,204,22,0.2)] border border-white/10"
+              className="w-full h-auto rounded-[2rem] lg:rounded-[3rem] shadow-[0_0_50px_rgba(132,204,22,0.2)] border border-white/10"
               alt="Heroes"
             />
-            <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute inset-0 rounded-[2rem] lg:rounded-[3rem] bg-gradient-to-t from-black/60 to-transparent" />
           </div>
 
-          <div className="mt-12 space-y-4">
-            <h2 className="text-6xl font-heading font-black leading-tight">
+          <div className="mt-8 lg:mt-12 space-y-4 text-center lg:text-left">
+            <h2 className="text-4xl md:text-6xl font-heading font-black leading-tight">
               MASTER THE <br />
               <span className="text-primary text-neon">KNOWLEDGE MATRIX</span>
             </h2>
-            <p className="text-2xl text-muted-foreground font-medium max-w-lg leading-relaxed">
+            <p className="text-lg md:text-2xl text-muted-foreground font-medium max-w-lg leading-relaxed mx-auto lg:mx-0">
               Unlock your cognitive potential in the world's first true gamified learning ecosystem.
             </p>
           </div>
@@ -90,35 +87,37 @@ export default function Login() {
       </div>
 
       {/* Form Side */}
-      <div className="w-full lg:w-[500px] flex items-center justify-center p-6 relative z-10 bg-black/40 backdrop-blur-3xl border-l border-white/5">
+      <div className="w-full lg:w-[500px] flex items-center justify-center p-6 lg:p-12 relative z-10 bg-black/40 backdrop-blur-3xl border-b lg:border-l border-white/5 order-1 lg:order-2">
         <motion.div 
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           className="w-full max-w-sm space-y-8"
         >
           <div className="text-center space-y-3">
-             <div className="inline-flex lg:hidden items-center gap-2 mb-6">
-                <Zap className="text-primary h-8 w-8" fill="currentColor" />
-                <span className="text-2xl font-heading font-black">LEARNIFY</span>
+             <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-black shadow-[0_0_20px_theme(colors.primary)]">
+                  <Zap className="h-6 w-6" fill="currentColor" />
+                </div>
+                <span className="text-2xl font-heading font-black italic text-white">LEARNIFY</span>
              </div>
              <h3 className="text-3xl font-heading font-black">{isLogin ? "INITIALIZE" : "REGISTER"}</h3>
-             <p className="text-muted-foreground font-bold tracking-widest uppercase text-xs">Access code required for simulation</p>
+             <p className="text-muted-foreground font-bold tracking-widest uppercase text-[10px]">Access code required for simulation</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
              {!isLogin && (
                <div className="space-y-1">
-                 <Label className="uppercase text-[10px] font-black tracking-widest text-primary">Codename</Label>
-                 <Input className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary/50" placeholder="CYBER_LEARNER_01" />
+                 <Label className="uppercase text-[10px] font-black tracking-widest text-primary text-left block">Codename</Label>
+                 <Input className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary/50 text-white" placeholder="CYBER_LEARNER_01" />
                </div>
              )}
              <div className="space-y-1">
-               <Label className="uppercase text-[10px] font-black tracking-widest text-primary">Identity Link</Label>
-               <Input className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary/50" placeholder="EMAIL_ADDRESS" />
+               <Label className="uppercase text-[10px] font-black tracking-widest text-primary text-left block">Identity Link</Label>
+               <Input className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary/50 text-white" placeholder="EMAIL_ADDRESS" />
              </div>
              <div className="space-y-1">
-               <Label className="uppercase text-[10px] font-black tracking-widest text-primary">Neural Key</Label>
-               <Input type="password" className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary/50" placeholder="PASSWORD" />
+               <Label className="uppercase text-[10px] font-black tracking-widest text-primary text-left block">Neural Key</Label>
+               <Input type="password" className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary/50 text-white" placeholder="PASSWORD" />
              </div>
              <Button className="w-full h-14 bg-primary text-black font-black uppercase tracking-tighter text-lg neon-glow rounded-xl hover:scale-[1.02] active:scale-[0.98]">
                {isLoading ? "SYNCING..." : isLogin ? "Login to Core" : "Initialize Account"}
@@ -131,12 +130,12 @@ export default function Login() {
               <div className="relative flex justify-center text-[10px] font-black uppercase tracking-[0.3em]"><span className="bg-[#0c0c0c] px-4 text-muted-foreground">External Auth</span></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-               <Button variant="outline" className="h-12 border-white/10 bg-white/5 font-black uppercase tracking-tighter text-xs rounded-xl hover:bg-white/10"><GoogleIcon /> Google</Button>
-               <Button variant="outline" className="h-12 border-white/10 bg-white/5 font-black uppercase tracking-tighter text-xs rounded-xl hover:bg-white/10"><GithubIcon /> Github</Button>
+               <Button variant="outline" className="h-12 border-white/10 bg-white/5 font-black uppercase tracking-tighter text-[10px] rounded-xl hover:bg-white/10 text-white"><GoogleIcon /> Google</Button>
+               <Button variant="outline" className="h-12 border-white/10 bg-white/5 font-black uppercase tracking-tighter text-[10px] rounded-xl hover:bg-white/10 text-white"><GithubIcon /> Github</Button>
             </div>
           </div>
 
-          <p className="text-center text-xs font-bold text-muted-foreground uppercase tracking-widest">
+          <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
             {isLogin ? "No identity found?" : "Already synced?"} {" "}
             <button onClick={() => setIsLogin(!isLogin)} className="text-primary hover:underline">
               {isLogin ? "Create New" : "Return"}

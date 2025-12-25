@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   LayoutDashboard, 
   BookOpen, 
@@ -23,7 +23,8 @@ import {
   Dna,
   Terminal,
   Trophy,
-  Target
+  Target,
+  Flame
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -81,7 +82,7 @@ export default function Dashboard() {
           <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-black shadow-[0_0_20px_theme(colors.primary)]">
             <Zap size={24} fill="currentColor" />
           </div>
-          <div className="hidden lg:block">
+          <div className="hidden lg:block text-left">
             <h2 className="font-heading font-black text-2xl tracking-tighter leading-none italic">LEARNIFY</h2>
             <p className="text-[9px] font-black text-primary tracking-[0.4em] uppercase mt-1">CORE_PROTOCOL</p>
           </div>
@@ -104,13 +105,13 @@ export default function Dashboard() {
       {/* Main content */}
       <main className="flex-1 ml-24 lg:ml-72 p-8 h-screen overflow-y-auto relative z-10">
         <header className="flex items-center justify-between mb-12">
-           <div className="relative group w-96">
-              <Search className="absolute left-4 top-3 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
-              <Input className="pl-12 bg-white/5 border-none h-12 rounded-xl focus:bg-white/10" placeholder="SEARCH_DATABASE..." />
+           <div className="relative group w-full max-w-md">
+              <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
+              <Input className="pl-12 bg-white/5 border-none h-12 rounded-xl focus:bg-white/10 w-full" placeholder="SEARCH_DATABASE..." />
            </div>
 
-           <div className="flex items-center gap-6">
-              <Button className="bg-primary text-black font-black uppercase tracking-tighter h-12 px-6 rounded-xl neon-glow">
+           <div className="flex items-center gap-6 ml-4">
+              <Button className="hidden md:flex bg-primary text-black font-black uppercase tracking-tighter h-12 px-6 rounded-xl neon-glow">
                  <Plus className="mr-2 h-5 w-5 stroke-[4]" /> New Protocol
               </Button>
 
@@ -119,7 +120,7 @@ export default function Dashboard() {
                     <AvatarImage src={characterImage} />
                     <AvatarFallback>JD</AvatarFallback>
                  </Avatar>
-                 <div className="pr-4 hidden lg:block">
+                 <div className="pr-4 hidden lg:block text-left">
                     <p className="text-xs font-black tracking-tight">X_OPERATIVE</p>
                     <p className="text-[10px] font-black text-primary uppercase tracking-widest">Lv. 42</p>
                  </div>
@@ -129,16 +130,16 @@ export default function Dashboard() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Hero Card */}
-           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="col-span-12 lg:col-span-8 p-10 rounded-[3rem] bg-gradient-to-br from-primary/20 to-secondary/10 border border-white/5 relative overflow-hidden">
+           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="col-span-12 lg:col-span-8 p-10 rounded-[3rem] bg-gradient-to-br from-primary/20 to-secondary/10 border border-white/5 relative overflow-hidden flex flex-col justify-center">
               <div className="relative z-10">
                  <div className="flex items-center gap-2 mb-4">
                     <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
                     <span className="text-[10px] font-black tracking-[0.3em] uppercase">ACTIVE_SIMULATION</span>
                  </div>
-                 <h1 className="text-6xl font-heading font-black tracking-tighter leading-none mb-6">NEURAL <br /><span className="text-primary text-neon">ARCHITECT</span></h1>
-                 <div className="flex gap-4">
+                 <h1 className="text-4xl md:text-6xl font-heading font-black tracking-tighter leading-none mb-6">NEURAL <br /><span className="text-primary text-neon">ARCHITECT</span></h1>
+                 <div className="flex flex-wrap gap-4">
                     <Button className="h-12 px-8 bg-white text-black font-black uppercase tracking-tighter rounded-xl hover:scale-105 transition-all">RESUME_LINK</Button>
-                    <Button variant="outline" className="h-12 px-8 border-white/10 bg-transparent font-black uppercase tracking-tighter rounded-xl">SIM_DATA</Button>
+                    <Button variant="outline" className="h-12 px-8 border-white/10 bg-transparent font-black uppercase tracking-tighter rounded-xl text-white">SIM_DATA</Button>
                  </div>
               </div>
               <div className="absolute right-[-10%] top-[-10%] h-[120%] w-[50%] bg-primary/20 blur-[100px] pointer-events-none" />
@@ -181,7 +182,7 @@ function SidebarItem({ icon: Icon, label, active, onClick, className }: any) {
     <button onClick={onClick} className={`w-full flex items-center gap-5 px-6 py-4 rounded-2xl transition-all duration-300 relative group ${active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-white/5 hover:text-white'} ${className}`}>
       {active && <div className="absolute left-0 top-3 bottom-3 w-1.5 bg-primary rounded-r-full shadow-[0_0_15px_theme(colors.primary)]" />}
       <Icon size={22} strokeWidth={active ? 3 : 2} className={active ? 'drop-shadow-[0_0_8px_theme(colors.primary)]' : ''} />
-      <span className="font-black text-xs uppercase tracking-[0.1em] hidden lg:block">{label}</span>
+      <span className="font-black text-xs uppercase tracking-[0.1em] hidden lg:block text-left">{label}</span>
     </button>
   );
 }
