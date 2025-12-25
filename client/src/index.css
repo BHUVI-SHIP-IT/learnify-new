@@ -90,6 +90,30 @@
     0%, 100% { opacity: 0.1; transform: scale(1); }
     50% { opacity: 0.3; transform: scale(1.1); }
   }
+
+  .grid-background {
+    background-image: linear-gradient(to right, rgba(132, 204, 22, 0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(132, 204, 22, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .animate-grid-move {
+    animation: grid-move 20s linear infinite;
+  }
+
+  @keyframes grid-move {
+    from { background-position: 0 0; }
+    to { background-position: 40px 40px; }
+  }
+
+  .animate-grid-blink {
+    animation: grid-blink 4s ease-in-out infinite;
+  }
+
+  @keyframes grid-blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
 }
 
 /* Custom Scrollbar */

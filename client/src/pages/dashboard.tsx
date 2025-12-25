@@ -111,7 +111,10 @@ export default function Dashboard() {
             className="absolute inset-[-10%] opacity-20 mix-blend-screen animate-slow-pan"
             style={{ backgroundImage: `url(${bgImage})`, backgroundSize: '120% 120%' }}
           />
+          {/* Animated Moving Grid */}
+          <div className="absolute inset-0 grid-background animate-grid-move animate-grid-blink opacity-30" />
        </div>
+
 
 
       {/* Side Navigation - Cyber Panel */}
