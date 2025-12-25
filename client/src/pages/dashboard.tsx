@@ -115,7 +115,7 @@ export default function Dashboard() {
 
       {/* Side Navigation - Cyber Panel */}
       <aside className="w-24 lg:w-80 h-screen border-r border-white/5 bg-black/60 backdrop-blur-3xl flex flex-col fixed left-0 top-0 z-50 transition-all duration-500 border-r-primary/10">
-        <div className="p-8 flex items-center gap-4">
+        <div className="p-8 flex items-center gap-4 flex-shrink-0">
           <motion.div 
             whileHover={{ rotate: 180, scale: 1.1 }}
             className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center text-black shadow-[0_0_20px_rgba(132,204,22,0.5)]"
@@ -128,22 +128,24 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <nav className="flex-1 px-5 space-y-3 mt-8">
+        <div className="flex-1 overflow-y-auto custom-scrollbar px-5 py-4 space-y-3">
           <SidebarItem icon={LayoutDashboard} label="Control" active={activeTab === "dashboard"} onClick={() => setActiveTab("dashboard")} />
           <SidebarItem icon={Activity} label="Missions" active={activeTab === "lessons"} onClick={() => setActiveTab("lessons")} />
           <SidebarItem icon={Sword} label="Arena" active={activeTab === "community"} onClick={() => setActiveTab("community")} />
           <SidebarItem icon={Dna} label="Genesis" active={activeTab === "analytics"} onClick={() => setActiveTab("analytics")} />
           <SidebarItem icon={Award} label="Glory" active={activeTab === "events"} onClick={() => setActiveTab("events")} />
-        </nav>
-
-        <div className="p-6 mt-auto">
-          <div className="cyber-glass p-5 rounded-3xl mb-6 hidden lg:block border-primary/20">
+          
+          {/* System Integrity Card moved inside scrollable area for small screens, but fixed at bottom on large */}
+          <div className="cyber-glass p-5 rounded-3xl mt-8 hidden lg:block border-primary/20">
              <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-ui font-black tracking-widest text-primary">SYSTEM INTEGRITY</span>
                 <span className="text-[10px] font-black text-white">99.9%</span>
              </div>
              <Progress value={92} className="h-1.5 bg-white/5" indicatorClassName="bg-primary shadow-[0_0_10px_theme(colors.primary)]" />
           </div>
+        </div>
+
+        <div className="p-6 mt-auto border-t border-white/5 bg-black/20 flex-shrink-0">
           <SidebarItem icon={Settings} label="Config" onClick={() => {}} />
           <SidebarItem icon={LogOut} label="Shutdown" onClick={handleLogout} className="text-red-500/80 hover:text-red-400 hover:bg-red-500/10" />
         </div>
@@ -153,7 +155,7 @@ export default function Dashboard() {
       <main className="flex-1 ml-24 lg:ml-80 p-8 lg:p-12 h-screen overflow-y-auto relative z-10 custom-scrollbar">
         {/* Hyper Header */}
         <header className="flex items-center justify-between mb-12 gap-8">
-          <div className="relative w-full max-w-2xl hidden md:block group">
+          <div className="relative w-full max-2xl hidden md:block group">
             <Search className="absolute left-5 top-4 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
             <Input 
               placeholder="QUERY THE MATRIX..." 
@@ -223,13 +225,13 @@ export default function Dashboard() {
                   <Button variant="ghost" className="h-14 px-8 rounded-2xl border border-white/10 text-white font-ui font-black text-xs tracking-widest hover:bg-white/5 transition-all">SCAN INFO</Button>
                 </div>
               </div>
-              <div className="flex items-center gap-12">
-                 <div className="text-center">
+              <div className="flex items-center gap-12 pr-4"> {/* Added padding to prevent cutoff */}
+                 <div className="text-center min-w-[80px]"> {/* Min width to ensure space */}
                     <p className="text-5xl font-heading font-black text-white">#04</p>
                     <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase mt-2">RANK</p>
                  </div>
                  <div className="w-px h-16 bg-white/10" />
-                 <div className="text-center">
+                 <div className="text-center min-w-[80px]">
                     <p className="text-5xl font-heading font-black text-primary">87%</p>
                     <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase mt-2">SYNC</p>
                  </div>
