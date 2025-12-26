@@ -1,16 +1,15 @@
-import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  LayoutDashboard, 
-  BookOpen, 
-  BarChart2, 
-  Users, 
-  Calendar, 
-  Settings, 
-  LogOut, 
-  Search, 
-  Bell, 
+import {
+  LayoutDashboard,
+  BookOpen,
+  BarChart2,
+  Users,
+  Calendar,
+  Settings,
+  LogOut,
+  Search,
+  Bell,
   ChevronDown,
   PlayCircle,
   CheckCircle2,
@@ -30,13 +29,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuLabel, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import {
   ResponsiveContainer,
@@ -45,6 +44,11 @@ import {
   Cell,
   Tooltip
 } from "recharts";
+import DashboardLayout from "@/components/layouts/DashboardLayout";
+import WorkspaceManager from "@/components/dashboard/WorkspaceManager";
+import InstitutionWorklist from "@/components/dashboard/InstitutionWorklist";
+import RoadmapsPanel from "@/components/dashboard/RoadmapsPanel";
+import OnboardingTour from "@/components/dashboard/OnboardingTour";
 import bgImage from "@assets/generated_images/dark_nebula_space_background_with_subtle_particles.png";
 import characterImage from "@assets/generated_images/futuristic_3d_avatar_of_a_learner_with_cybernetic_gear.png";
 
@@ -95,7 +99,6 @@ const CircularProgress = ({ value, size = 64, strokeWidth = 6, className }: any)
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
-  const [activeTab, setActiveTab] = useState("dashboard");
 
   const handleLogout = () => {
     setLocation("/");
@@ -103,24 +106,25 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen w-full flex bg-background text-foreground font-sans overflow-hidden">
-       {/* Ambient Lighting System */}
-       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-primary/10 blur-[150px] rounded-full animate-pulse-slow opacity-40" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-secondary/10 blur-[150px] rounded-full animate-pulse-slow opacity-40" style={{ animationDelay: '-4s' }} />
-          <div 
-            className="absolute inset-[-10%] opacity-20 mix-blend-screen animate-slow-pan"
-            style={{ backgroundImage: `url(${bgImage})`, backgroundSize: '120% 120%' }}
-          />
-          {/* Animated Moving Grid */}
-          <div className="absolute inset-0 grid-background animate-grid-move animate-grid-blink opacity-30" />
-       </div>
+      {/* Ambient Lighting System */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-primary/10 blur-[150px] rounded-full animate-pulse-slow opacity-40" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-secondary/10 blur-[150px] rounded-full animate-pulse-slow opacity-40" style={{ animationDelay: '-4s' }} />
+        <div
+          className="absolute inset-[-10%] opacity-20 mix-blend-screen animate-slow-pan"
+          style={{ backgroundImage: `url(${bgImage})`, backgroundSize: '120% 120%' }}
+        />
+        {/* Animated Moving Grid */}
+        <div className="absolute inset-0 grid-background animate-grid-move animate-grid-blink opacity-30" />
+      </div>
+
 
 
 
       {/* Side Navigation - Cyber Panel */}
       <aside className="w-24 lg:w-80 h-screen border-r border-white/5 bg-black/60 backdrop-blur-3xl flex flex-col fixed left-0 top-0 z-50 transition-all duration-500 border-r-primary/10">
         <div className="p-8 flex items-center gap-4 flex-shrink-0">
-          <motion.div 
+          <motion.div
             whileHover={{ rotate: 180, scale: 1.1 }}
             className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center text-black shadow-[0_0_20px_rgba(132,204,22,0.5)]"
           >
@@ -133,25 +137,25 @@ export default function Dashboard() {
         </div>
 
         <div className="flex-1 overflow-y-auto custom-scrollbar px-5 py-4 space-y-3">
-          <SidebarItem icon={LayoutDashboard} label="Control" active={activeTab === "dashboard"} onClick={() => setActiveTab("dashboard")} />
-          <SidebarItem icon={Activity} label="Missions" active={activeTab === "lessons"} onClick={() => setActiveTab("lessons")} />
-          <SidebarItem icon={Sword} label="Arena" active={activeTab === "community"} onClick={() => setActiveTab("community")} />
-          <SidebarItem icon={Dna} label="Genesis" active={activeTab === "analytics"} onClick={() => setActiveTab("analytics")} />
-          <SidebarItem icon={Award} label="Glory" active={activeTab === "events"} onClick={() => setActiveTab("events")} />
-          
+          <SidebarItem icon={LayoutDashboard} label="Dashboard" path="/dashboard" />
+          <SidebarItem icon={Activity} label="AI Tutor" path="/ai-tutor" />
+          <SidebarItem icon={Sword} label="Community" path="/community" />
+          <SidebarItem icon={Dna} label="Analytics" path="/analytics" />
+          <SidebarItem icon={Award} label="Achievements" path="/achievements" />
+
           {/* System Integrity Card moved inside scrollable area for small screens, but fixed at bottom on large */}
           <div className="cyber-glass p-5 rounded-3xl mt-8 hidden lg:block border-primary/20">
-             <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-ui font-black tracking-widest text-primary">SYSTEM INTEGRITY</span>
-                <span className="text-[10px] font-black text-white">99.9%</span>
-             </div>
-             <Progress value={92} className="h-1.5 bg-white/5" indicatorClassName="bg-primary shadow-[0_0_10px_theme(colors.primary)]" />
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[10px] font-ui font-black tracking-widest text-primary">SYSTEM INTEGRITY</span>
+              <span className="text-[10px] font-black text-white">99.9%</span>
+            </div>
+            <Progress value={92} className="h-1.5 bg-white/5" indicatorClassName="bg-primary shadow-[0_0_10px_theme(colors.primary)]" />
           </div>
         </div>
 
         <div className="p-6 mt-auto border-t border-white/5 bg-black/20 flex-shrink-0">
-          <SidebarItem icon={Settings} label="Config" onClick={() => {}} />
-          <SidebarItem icon={LogOut} label="Shutdown" onClick={handleLogout} className="text-red-500/80 hover:text-red-400 hover:bg-red-500/10" />
+          <SidebarItem icon={Settings} label="Settings" path="/settings" />
+          <SidebarItem icon={LogOut} label="Logout" onClick={handleLogout} className="text-red-500/80 hover:text-red-400 hover:bg-red-500/10" />
         </div>
       </aside>
 
@@ -161,8 +165,8 @@ export default function Dashboard() {
         <header className="flex items-center justify-between mb-12 gap-8">
           <div className="relative w-full max-w-2xl hidden md:block group">
             <Search className="absolute left-5 top-4 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors z-10" />
-            <Input 
-              placeholder="QUERY THE MATRIX..." 
+            <Input
+              placeholder="QUERY THE MATRIX..."
               className="pl-14 pr-24 h-14 bg-white/[0.03] border-none rounded-2xl font-ui font-bold text-xs tracking-widest focus:bg-white/[0.05] transition-all relative"
             />
             <div className="absolute right-5 top-4 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[9px] font-black text-muted-foreground tracking-widest uppercase z-10 pointer-events-none">CTRL + K</div>
@@ -172,7 +176,7 @@ export default function Dashboard() {
             <Button className="hidden lg:flex h-14 px-8 bg-primary text-black hover:scale-105 active:scale-95 transition-all rounded-2xl font-ui font-black text-xs tracking-widest shadow-primary/20 shadow-lg">
               <Plus className="mr-3 h-5 w-5 stroke-[4]" /> UPLOAD DATA
             </Button>
-            
+
             <Button variant="ghost" size="icon" className="h-14 w-14 rounded-2xl bg-white/5 border border-white/10 text-muted-foreground hover:text-white relative">
               <Bell className="h-6 w-6" />
               <span className="absolute top-4 right-4 h-2.5 w-2.5 bg-primary rounded-full border-2 border-background shadow-[0_0_10px_theme(colors.primary)] animate-pulse"></span>
@@ -208,10 +212,28 @@ export default function Dashboard() {
           </div>
         </header>
 
+        {/* Workspace Manager */}
+        <div className="mb-12 workspace-manager">
+          <WorkspaceManager />
+        </div>
+
+        {/* Institution Worklist & Roadmaps */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          <div className="institution-worklist">
+            <InstitutionWorklist />
+          </div>
+          <div className="roadmaps-panel">
+            <RoadmapsPanel />
+          </div>
+        </div>
+
+        {/* Onboarding Tour */}
+        <OnboardingTour />
+
         {/* Hyper Stats Display */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             className="col-span-12 lg:col-span-8 cyber-glass p-10 rounded-[3rem] relative overflow-hidden group border-white/10"
@@ -230,26 +252,26 @@ export default function Dashboard() {
                 </div>
               </div>
               <div className="flex items-center gap-12 pr-4"> {/* Added padding to prevent cutoff */}
-                 <div className="text-center min-w-[80px]"> {/* Min width to ensure space */}
-                    <p className="text-5xl font-heading font-black text-white">#04</p>
-                    <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase mt-2">RANK</p>
-                 </div>
-                 <div className="w-px h-16 bg-white/10" />
-                 <div className="text-center min-w-[80px]">
-                    <p className="text-5xl font-heading font-black text-primary">87%</p>
-                    <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase mt-2">SYNC</p>
-                 </div>
+                <div className="text-center min-w-[80px]"> {/* Min width to ensure space */}
+                  <p className="text-5xl font-heading font-black text-white">#04</p>
+                  <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase mt-2">RANK</p>
+                </div>
+                <div className="w-px h-16 bg-white/10" />
+                <div className="text-center min-w-[80px]">
+                  <p className="text-5xl font-heading font-black text-primary">87%</p>
+                  <p className="text-[10px] font-ui font-black text-muted-foreground tracking-widest uppercase mt-2">SYNC</p>
+                </div>
               </div>
             </div>
             {/* Visual Flux Decor */}
-            <motion.div 
+            <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               className="absolute -right-32 -top-32 h-96 w-96 border-[60px] border-white/[0.02] rounded-full pointer-events-none"
             />
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             className="col-span-12 lg:col-span-4 cyber-glass p-10 rounded-[3rem] flex flex-col justify-between border-white/10 group overflow-hidden"
@@ -270,11 +292,11 @@ export default function Dashboard() {
                 <span className="text-secondary">75%</span>
               </div>
               <div className="h-4 bg-white/5 rounded-full overflow-hidden p-1">
-                <motion.div 
+                <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: '75%' }}
                   transition={{ duration: 2, ease: "easeOut" }}
-                  className="h-full bg-gradient-to-r from-secondary to-accent rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)]" 
+                  className="h-full bg-gradient-to-r from-secondary to-accent rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)]"
                 />
               </div>
             </div>
@@ -284,8 +306,8 @@ export default function Dashboard() {
 
         {/* Matrix Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             className="col-span-12 lg:col-span-8 cyber-glass p-10 rounded-[3rem] border-white/10"
@@ -301,25 +323,25 @@ export default function Dashboard() {
                 ))}
               </div>
             </div>
-            
+
             <div className="h-[350px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={weeklyActivity}>
                   <defs>
                     <linearGradient id="barGlow" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1}/>
-                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.1}/>
+                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1} />
+                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.1} />
                     </linearGradient>
                   </defs>
-                  <Tooltip 
-                    cursor={{fill: 'rgba(255,255,255,0.03)', radius: 12}}
+                  <Tooltip
+                    cursor={{ fill: 'rgba(255,255,255,0.03)', radius: 12 }}
                     contentStyle={{ backgroundColor: '#05070a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '24px', padding: '16px' }}
                   />
                   <Bar dataKey="intensity" radius={[12, 12, 12, 12]} barSize={45}>
                     {weeklyActivity.map((entry, index) => (
-                      <Cell 
-                        key={`cell-${index}`} 
-                        fill={entry.intensity === 100 ? 'url(#barGlow)' : 'rgba(255,255,255,0.06)'} 
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={entry.intensity === 100 ? 'url(#barGlow)' : 'rgba(255,255,255,0.06)'}
                         className="transition-all duration-700 hover:brightness-150"
                       />
                     ))}
@@ -329,7 +351,7 @@ export default function Dashboard() {
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             className="col-span-12 lg:col-span-4 space-y-8"
@@ -339,12 +361,12 @@ export default function Dashboard() {
               <h3 className="text-xl font-heading font-black tracking-widest mb-8">LOG: SEQUENCE 03</h3>
               <div className="space-y-5">
                 {lessons.map((lesson) => (
-                  <div 
+                  <div
                     key={lesson.id}
                     className={`group flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer ${lesson.current ? 'bg-primary/10 border border-primary/20' : 'bg-white/[0.03] border border-transparent hover:border-white/10'}`}
                   >
                     <div className={`flex-shrink-0 h-12 w-12 rounded-2xl flex items-center justify-center transition-all ${lesson.completed ? 'bg-primary/20 text-primary' : lesson.current ? 'bg-white text-black' : 'bg-white/10 text-muted-foreground'}`}>
-                       {lesson.completed ? <CheckCircle2 size={24} strokeWidth={3} /> : <PlayCircle size={24} strokeWidth={3} />}
+                      {lesson.completed ? <CheckCircle2 size={24} strokeWidth={3} /> : <PlayCircle size={24} strokeWidth={3} />}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm font-black truncate tracking-tight ${lesson.current ? 'text-primary' : 'text-white/80 group-hover:text-white'}`}>{lesson.title}</p>
@@ -376,14 +398,25 @@ export default function Dashboard() {
   );
 }
 
-function SidebarItem({ icon: Icon, label, active, onClick, badge, className }: any) {
+function SidebarItem({ icon: Icon, label, path, onClick, badge, className }: any) {
+  const [location, setLocation] = useLocation();
+  const active = path ? location === path : false;
+
+  const handleClick = () => {
+    if (onClick) {
+      onClick();
+    } else if (path) {
+      setLocation(path);
+    }
+  };
+
   return (
-    <button 
-      onClick={onClick}
+    <button
+      onClick={handleClick}
       className={`w-full flex items-center gap-6 px-6 py-5 rounded-2xl transition-all duration-500 group relative overflow-hidden ${active ? 'bg-primary/10 text-primary shadow-[inset_0_0_30px_rgba(132,204,22,0.05)]' : 'text-muted-foreground hover:text-white hover:bg-white/5'} ${className}`}
     >
       {active && (
-        <motion.div 
+        <motion.div
           layoutId="nav-active"
           className="absolute left-0 top-0 bottom-0 w-2 bg-primary shadow-[0_0_25px_theme(colors.primary)]"
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -399,3 +432,4 @@ function SidebarItem({ icon: Icon, label, active, onClick, badge, className }: a
     </button>
   );
 }
+
